@@ -159,10 +159,10 @@
 			var/collapse_ratio = ENCUMBRANCE_COLLAPSE_PER_LIFT / ENCUMBRANCE_MAXIMUM_PER_LIFT
 			var/overload = maximum_carry_weight ? clamp(carry_weight / maximum_carry_weight, 1, collapse_ratio) : collapse_ratio
 			factor = 0.55 + (overload - 1) / (collapse_ratio - 1) * 0.45
-		if(ENCUMBRANCE_STRENUOUS)
-			factor = 0.3
 		if(ENCUMBRANCE_HEAVY)
 			factor = 0.4
+		if(ENCUMBRANCE_STRENUOUS)
+			factor = 0.3
 		if(ENCUMBRANCE_MEDIUM)
 			factor = 0.2
 		if(ENCUMBRANCE_LIGHT)
