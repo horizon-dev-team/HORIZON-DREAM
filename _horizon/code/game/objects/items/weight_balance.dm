@@ -12,8 +12,6 @@
 /obj/item/storage/backpack/duffelbag
 	carry_weight = 1.3 KILOGRAMS
 	storage_weight_multiplier = STORAGE_WEIGHT_MULT(30)
-/obj/item/storage/backpack/santabag
-	storage_weight_multiplier = 400 GRAMS
 /obj/item/storage/bag
 	carry_weight = 450 GRAMS
 	storage_weight_multiplier = STORAGE_WEIGHT_MULT(35)
