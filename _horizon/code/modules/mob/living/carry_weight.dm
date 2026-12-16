@@ -147,26 +147,26 @@
 	if(encumbrance != old_level)
 		notify_encumbrance_change()
 
-/// Slowdown curve: get_basic_slowdown() * 0.2/0.4/0.5/0.6 below 100%, then from 100%
-/// to the collapse point (120%) the factor grows linearly from 0.8 to 1.6 with the load itself.
+/// Slowdown curve: get_basic_slowdown() * 0.1/0.2/0.3/0.4 below 100%, then from 100%
+/// to the collapse point (120%) the factor grows linearly from 0.55 to 1.0 with the load itself.
 /// The modifier is dropped entirely at NONE.
 /mob/living/carbon/proc/update_encumbrance_movespeed_modifier()
 	var/factor = 0
 	switch(encumbrance)
 		if(ENCUMBRANCE_IMPOSSIBLE)
-			factor = 1.6 // crawl pace; the load also pins the carbon down (update_encumbrance)
+			factor = 1.0 // crawl pace; the load also pins the carbon down (update_encumbrance)
 		if(ENCUMBRANCE_EXTREME)
 			var/collapse_ratio = ENCUMBRANCE_COLLAPSE_PER_LIFT / ENCUMBRANCE_MAXIMUM_PER_LIFT
 			var/overload = maximum_carry_weight ? clamp(carry_weight / maximum_carry_weight, 1, collapse_ratio) : collapse_ratio
-			factor = 0.8 + (overload - 1) / (collapse_ratio - 1) * 0.8
+			factor = 0.55 + (overload - 1) / (collapse_ratio - 1) * 0.45
 		if(ENCUMBRANCE_STRENUOUS)
-			factor = 0.5
+			factor = 0.3
 		if(ENCUMBRANCE_HEAVY)
-			factor = 0.6
-		if(ENCUMBRANCE_MEDIUM)
 			factor = 0.4
-		if(ENCUMBRANCE_LIGHT)
+		if(ENCUMBRANCE_MEDIUM)
 			factor = 0.2
+		if(ENCUMBRANCE_LIGHT)
+			factor = 0.1
 	if(!factor)
 		remove_movespeed_modifier(/datum/movespeed_modifier/carry_weight)
 		return
