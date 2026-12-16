@@ -179,13 +179,13 @@
 /obj/item/mod/module
 	carry_weight = 250 GRAMS
 /obj/item/clothing/head/mod
-	carry_weight = 1.4 KILOGRAMS
+	carry_weight = 1 KILOGRAMS
 /obj/item/clothing/suit/mod
-	carry_weight = 8 KILOGRAMS
+	carry_weight = 5.5 KILOGRAMS
 /obj/item/clothing/gloves/mod
-	carry_weight = 600 GRAMS
+	carry_weight = 400 GRAMS
 /obj/item/clothing/shoes/mod
-	carry_weight = 1.2 KILOGRAMS
+	carry_weight = 900 GRAMS
 
 // Glass, not a kilo of beaker before the liquid goes in. 100u of water is still 1 kg.
 /obj/item/reagent_containers/cup/beaker
